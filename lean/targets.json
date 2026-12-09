@@ -24,6 +24,30 @@
           "value": "指数 $3k$ 给出统一的误差界，适用于所述惰性条件下任意虚二次整环中的逐级 $p$ 幂伸缩，并保证系数序列在局部整环中有极限。"
         }
       },
+      "review": {
+        "boundary_cases": "The choices A = C, B = D, C = 1 or D = 1 are allowed. The lift includes k = 0 and the first congruence compares k = 1 with k = 0 modulo p³.",
+        "correspondence": {
+          "conclusion": "The adjacent difference for each k ≥ 1 is a multiple of p^(3k) in the order, and the sequence of scaled coefficients starting at k = 0 converges in that order.",
+          "correspondence": "The local order embeds through its two integral coordinates. The congruence gives a principal-ideal witness in that order, and the convergence conjunct lifts all coefficients and uses its p-adic neighborhoods.",
+          "definitions": "The marked quadratic root determines the ordered basis. The two finite grids and the inverse by norm and conjugation implement equation (6.2), and the coordinate topology is p-adic.",
+          "hypotheses": "The prime is greater than five and inert with nonzero discriminant modulo p. The integer discriminant is negative, and the integral rectangle coordinates satisfy A ≥ C ≥ 1 and B ≥ D ≥ 1.",
+          "reviewer": "site-review-DFK08gfQ2ESKXDWpYjFkHkYmlNQ8Vb8jcYQxcY3hpTc",
+          "scope": "The statement treats all generators and inert primes in Calderon’s Conjecture 6.4. The reciprocal moments are a separate Conjecture 6.3, and the one-digit Bailey law is a separate Conjecture 6.5.",
+          "source_statement": "Kevin Calderon’s Conjecture 6.4 on page 20 asks for the adjacent-scale congruence and convergence, with the order and coefficients from equations (6.1)–(6.3) on page 18."
+        },
+        "dependencies": "Mathlib supplies p-adic scalars, AdjoinRoot, finite products, quadratic conjugation and filter convergence. The two reciprocal moment estimates enter the TrureTuring proof of the congruence.",
+        "domains": "The parameters T and N are integers, p is a rational prime, and the four positive integer rectangle coordinates and the nonnegative scale are represented by naturals. The ratio is in the local quadratic field and the limit is in its integral order.",
+        "evidence": {
+          "audit_sha256": "632872d6b5b54f70116db921690d37c7755fd0268ab0707fe3a35bd35d1495a6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6b3ee44eac622894a0bfa61c8f1a893f0842adf59f92aaa40312ddb5ee503454"
+        },
+        "nonvacuity": "The choices T = 0, N = 1, p = 7 and A = B = C = D = 1 meet every condition and give the constant coefficient 1 at each scale.",
+        "preparer": "site-publication-f699965a6dfc368e1ec81e27e4fb3e09a0e8ce41",
+        "reviewer": "site-review-DFK08gfQ2ESKXDWpYjFkHkYmlNQ8Vb8jcYQxcY3hpTc",
+        "source_sha256": "85254c9a749c6b2239e4ea6249ba6791ec9773c89a1cbc744b87dd51c53dd947",
+        "target_digest": "63c0234fb9b02ac1db4b190b3490b52b7bd75a1d959aff41db32e602a1a0135f"
+      },
       "source": {
         "authors": [
           "Kevin Calderon"
@@ -34,7 +58,7 @@
         "revision": "f699965a6dfc368e1ec81e27e4fb3e09a0e8ce41",
         "sha256": "85254c9a749c6b2239e4ea6249ba6791ec9773c89a1cbc744b87dd51c53dd947"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "63c0234fb9b02ac1db4b190b3490b52b7bd75a1d959aff41db32e602a1a0135f"
     }
   }

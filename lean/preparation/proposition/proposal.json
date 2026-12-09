@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\omega$ be an imaginary quadratic algebraic integer with $\\omega^2-T\\omega+N=0$, $T,N\\in\\mathbb Z$ and $\\Delta=T^2-4N<0$.",
+      "id": "order-and-basis",
+      "lean_fragment": "AdjoinRoot (X ^ 2 - C (T : ℤ_[p]) * X + C (N : ℤ_[p]))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p$ be a rational prime satisfying $p>5$, $p\\nmid\\Delta$ and $\\left(\\frac{\\Delta}{p}\\right)=-1$",
+      "id": "inert-prime",
+      "lean_fragment": "5 < p ∧ T ^ 2 - 4 * N < 0 ∧\n    ¬ (p : ℤ) ∣ T ^ 2 - 4 * N ∧ legendreSym p (T ^ 2 - 4 * N) = -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coordinates $A,B,C,D$ are integers satisfying $A\\ge C\\ge 1$ and $B\\ge D\\ge 1$.",
+      "id": "coordinate-domain",
+      "lean_fragment": "∀ A B C D : ℕ, 1 ≤ C → 1 ≤ D → C ≤ A → D ≤ B →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{\\displaystyle\\prod_{n=0}^{C-1}\\prod_{m=0}^{D-1}\n\\bigl(A+B\\omega-(n+m\\omega)\\bigr)}\n{\\displaystyle\\prod_{n=1}^{C}\\prod_{m=1}^{D}(n+m\\omega)}.",
+      "id": "rectangular-quotient",
+      "lean_fragment": "  let numerator := ∏ z : Fin C × Fin D,\n    ((A : K) + (B : K) * QuadraticAlgebra.omega -\n      ((z.1.val : K) + (z.2.val : K) * QuadraticAlgebra.omega))\n  let denominator := ∏ z : Fin C × Fin D,\n    (((z.1.val + 1 : ℕ) : K) + ((z.2.val + 1 : ℕ) : K) * QuadraticAlgebra.omega)\n  numerator * ((QuadraticAlgebra.norm denominator)⁻¹ • star denominator)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$R_k=R_\\omega(p^kA,p^kB;p^kC,p^kD)$ for $k\\ge 0$, and write $\\mathcal O_{\\omega,p}=\\mathbb Z_p[\\omega]$. Does $R_k$ belong to $\\mathcal O_{\\omega,p}$ for every $k\\ge 0$, with\n\n$$R_k-R_{k-1}\\in p^{3k}\\mathcal O_{\\omega,p}\\qquad(k\\ge 1)$$",
+      "id": "adjacent-scale",
+      "lean_fragment": "      let ratio := fun k : ℕ =>\n        Calderon64Target.rectangularRatio p T N (p ^ k * A) (p ^ k * B) (p ^ k * C) (p ^ k * D)\n      (∀ k : ℕ, 1 ≤ k → ∃ w : Calderon64Target.order p T N,\n        ratio k - ratio (k - 1) =\n          Calderon64Target.intoLocalAlgebra p T N ((p : Calderon64Target.order p T N) ^ (3 * k) * w))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $R_k$ belong to $\\mathcal O_{\\omega,p}$ for every $k\\ge 0$",
+      "id": "integral-sequence",
+      "lean_fragment": "      (∃ (f : ℕ → Calderon64Target.order p T N) (l : Calderon64Target.order p T N),\n        (∀ k, ratio k = Calderon64Target.intoLocalAlgebra p T N (f k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and does the sequence $(R_k)_{k\\ge 0}$ converge in the $p$-adic topology of $\\mathcal O_{\\omega,p}$?",
+      "id": "convergence",
+      "lean_fragment": "@Tendsto _ _ f atTop (@nhds _ (Calderon64Target.orderTopology p T N) l))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f699965a6dfc368e1ec81e27e4fb3e09a0e8ce41",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target quantifies over the full inert quadratic setting and records the literal rectangular ratio, its adjacent-scale ideal congruence, and a sequence and limit in the local integral order. TrureTuring records a separate formalization of the full statement using both reciprocal moment bounds.",
+      "credit": "Kevin Calderon states Conjecture 6.4 in arXiv:2608.00347v1, §6.1, printed page 20. His Theorem 1.2 and Corollary 6.2 give the Gaussian specialization, extending Kalinin’s Gaussian conjecture. The paragraph after Conjecture 6.3 sketches the general reduction using Newton identities and translated blocks.",
+      "motivation": "The conjecture asks whether the Gaussian Ljunggren–Jacobsthal supercongruence extends to the ordered basis of every admissible imaginary quadratic order and whether its dilated coefficients have an integral p-adic limit.",
+      "statement": "In the ordered basis $(1,\\omega)$ of $\\mathcal O_\\omega=\\mathbb Z[\\omega]$, define the rectangular coefficient by the following quotient in $\\mathbb Q_p(\\omega)$.\n\n$$\nR_\\omega(A,B;C,D)=\n\\frac{\\displaystyle\\prod_{n=0}^{C-1}\\prod_{m=0}^{D-1}\n\\bigl(A+B\\omega-(n+m\\omega)\\bigr)}\n{\\displaystyle\\prod_{n=1}^{C}\\prod_{m=1}^{D}(n+m\\omega)}.\n$$\n\nFor each admissible choice of parameters, put $R_k=R_\\omega(p^kA,p^kB;p^kC,p^kD)$ for $k\\ge 0$, and write $\\mathcal O_{\\omega,p}=\\mathbb Z_p[\\omega]$. Does $R_k$ belong to $\\mathcal O_{\\omega,p}$ for every $k\\ge 0$, with\n\n$$R_k-R_{k-1}\\in p^{3k}\\mathcal O_{\\omega,p}\\qquad(k\\ge 1)$$\n\nand does the sequence $(R_k)_{k\\ge 0}$ converge in the $p$-adic topology of $\\mathcal O_{\\omega,p}$?",
+      "title": "Calderon’s Conjecture 6.4 on rectangular congruences in inert imaginary quadratic orders"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留原文的惰性二次情形、矩形乘积商、逐级理想同余和整环内收敛。TrureTuring 登记的完整形式化在证明中使用两个倒数矩估计。",
+      "credit": "Kevin Calderon 在 arXiv:2608.00347v1 第 6.1 节印刷第 20 页提出猜想 6.4。其定理 1.2 和推论 6.2 给出高斯特例，扩展了 Kalinin 的高斯猜想。猜想 6.3 后的段落说明了利用 Newton 恒等式和平移分块的推广思路。",
+      "motivation": "猜想询问高斯矩形的 Ljunggren–Jacobsthal 超同余能否推广到满足惰性条件的每个虚二次整环的指定有序基，并询问伸缩后的系数是否在局部整环内有极限。",
+      "statement": "在 $\\mathcal O_\\omega=\\mathbb Z[\\omega]$ 的有序基 $(1,\\omega)$ 下，在 $\\mathbb Q_p(\\omega)$ 中定义矩形系数如下。\n\n$$\nR_\\omega(A,B;C,D)=\n\\frac{\\displaystyle\\prod_{n=0}^{C-1}\\prod_{m=0}^{D-1}\n\\bigl(A+B\\omega-(n+m\\omega)\\bigr)}\n{\\displaystyle\\prod_{n=1}^{C}\\prod_{m=1}^{D}(n+m\\omega)}.\n$$\n\n对每组满足假设的参数，令 $R_k=R_\\omega(p^kA,p^kB;p^kC,p^kD)$（$k\\ge 0$），并记 $\\mathcal O_{\\omega,p}=\\mathbb Z_p[\\omega]$。是否对每个 $k\\ge 0$ 都有 $R_k\\in\\mathcal O_{\\omega,p}$，并且\n\n$$R_k-R_{k-1}\\in p^{3k}\\mathcal O_{\\omega,p}\\qquad(k\\ge 1)$$\n\n成立，同时序列 $(R_k)_{k\\ge 0}$ 在 $\\mathcal O_{\\omega,p}$ 的 $p$ 进拓扑中收敛？",
+      "title": "Calderon 猜想 6.4 关于惰性素数下虚二次整环的矩形同余"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-101958-8241-calderon-2026-quadratic-order-rectangular-congruence",
+  "review_scope": {
+    "boundary_cases": "The choices A = C, B = D, C = 1 or D = 1 are allowed. The lift includes k = 0 and the first congruence compares k = 1 with k = 0 modulo p³.",
+    "correspondence": {
+      "conclusion": "The adjacent difference for each k ≥ 1 is a multiple of p^(3k) in the order, and the sequence of scaled coefficients starting at k = 0 converges in that order.",
+      "correspondence": "The local order embeds through its two integral coordinates. The congruence gives a principal-ideal witness in that order, and the convergence conjunct lifts all coefficients and uses its p-adic neighborhoods.",
+      "definitions": "The marked quadratic root determines the ordered basis. The two finite grids and the inverse by norm and conjugation implement equation (6.2), and the coordinate topology is p-adic.",
+      "hypotheses": "The prime is greater than five and inert with nonzero discriminant modulo p. The integer discriminant is negative, and the integral rectangle coordinates satisfy A ≥ C ≥ 1 and B ≥ D ≥ 1.",
+      "reviewer": "site-review-DFK08gfQ2ESKXDWpYjFkHkYmlNQ8Vb8jcYQxcY3hpTc",
+      "scope": "The statement treats all generators and inert primes in Calderon’s Conjecture 6.4. The reciprocal moments are a separate Conjecture 6.3, and the one-digit Bailey law is a separate Conjecture 6.5.",
+      "source_statement": "Kevin Calderon’s Conjecture 6.4 on page 20 asks for the adjacent-scale congruence and convergence, with the order and coefficients from equations (6.1)–(6.3) on page 18."
+    },
+    "dependencies": "Mathlib supplies p-adic scalars, AdjoinRoot, finite products, quadratic conjugation and filter convergence. The two reciprocal moment estimates enter the TrureTuring proof of the congruence.",
+    "domains": "The parameters T and N are integers, p is a rational prime, and the four positive integer rectangle coordinates and the nonnegative scale are represented by naturals. The ratio is in the local quadratic field and the limit is in its integral order.",
+    "nonvacuity": "The choices T = 0, N = 1, p = 7 and A = B = C = D = 1 meet every condition and give the constant coefficient 1 at each scale.",
+    "preparer": "site-publication-f699965a6dfc368e1ec81e27e4fb3e09a0e8ce41",
+    "reviewer": "site-review-DFK08gfQ2ESKXDWpYjFkHkYmlNQ8Vb8jcYQxcY3hpTc",
+    "source_sha256": "85254c9a749c6b2239e4ea6249ba6791ec9773c89a1cbc744b87dd51c53dd947",
+    "target_digest": "63c0234fb9b02ac1db4b190b3490b52b7bd75a1d959aff41db32e602a1a0135f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kevin Calderon"
+    ],
+    "locator": "arXiv:2608.00347v1, §6.1, Conjecture 6.4, printed p. 20. See equations (6.1)–(6.3) on printed p. 18.",
+    "path": "README.md",
+    "prior_credit": "Calderon proves the Gaussian specialization in Theorem 1.2 and Corollary 6.2, extending Kalinin’s Gaussian conjecture at inert primes. The paragraph after Conjecture 6.3 sketches the general reduction by Newton’s identities and translated blocks. TrureTuring’s CalderonRectangles.conjecture64 gives the full adjacent-scale congruence and convergence using both formalized reciprocal moment estimates.",
+    "revision": "f699965a6dfc368e1ec81e27e4fb3e09a0e8ce41",
+    "sha256": "85254c9a749c6b2239e4ea6249ba6791ec9773c89a1cbc744b87dd51c53dd947"
+  },
+  "source_digest": "85254c9a749c6b2239e4ea6249ba6791ec9773c89a1cbc744b87dd51c53dd947",
+  "sources": {
+    "README.md": {
+      "sha256": "85254c9a749c6b2239e4ea6249ba6791ec9773c89a1cbc744b87dd51c53dd947"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nQuadratic-order definitions adapted from TrureTuring (Apache-2.0),\n`CalderonReciprocalMoments.lean` and `CalderonRectangularCongruence.lean`.\n-/\n\nopen Polynomial Filter\nopen scoped BigOperators QuadraticAlgebra\n\n/-- The discriminant and inert prime hypotheses of (6.1) and (6.3). -/\ndef Calderon64Target.admissible (p : ℕ) [Fact p.Prime] (T N : ℤ) : Prop :=\n  5 < p ∧ T ^ 2 - 4 * N < 0 ∧\n    ¬ (p : ℤ) ∣ T ^ 2 - 4 * N ∧ legendreSym p (T ^ 2 - 4 * N) = -1\n\n/-- The integral order with the distinguished root of X² − TX + N. -/\nabbrev Calderon64Target.order (p : ℕ) [Fact p.Prime] (T N : ℤ) :=\n  AdjoinRoot (X ^ 2 - C (T : ℤ_[p]) * X + C (N : ℤ_[p]))\n\n/-- The local quadratic algebra, which is a field under the inertness hypotheses. -/\nabbrev Calderon64Target.localAlgebra (p : ℕ) [Fact p.Prime] (T N : ℤ) :=\n  QuadraticAlgebra ℚ_[p] (-(N : ℚ_[p])) (T : ℚ_[p])\n\nnoncomputable def Calderon64Target.rootToCoordinates {S : Type} [CommRing S] (T N : S) :\n    AdjoinRoot (X ^ 2 - C T * X + C N) →ₐ[S] QuadraticAlgebra S (-N) T :=\n  AdjoinRoot.liftAlgHom (X ^ 2 - C T * X + C N)\n    (Algebra.ofId S (QuadraticAlgebra S (-N) T)) QuadraticAlgebra.omega (by\n      simp [pow_two, QuadraticAlgebra.omega_mul_omega_eq_algebraMap])\n\nnoncomputable def Calderon64Target.coeCoordinates (p : ℕ) [Fact p.Prime] (T N : ℤ) :\n    QuadraticAlgebra ℤ_[p] (-(N : ℤ_[p])) (T : ℤ_[p]) →+* Calderon64Target.localAlgebra p T N where\n  toFun z := ⟨(z.re : ℚ_[p]), (z.im : ℚ_[p])⟩\n  map_zero' := by ext <;> simp\n  map_one' := by ext <;> simp\n  map_add' z w := by ext <;> simp\n  map_mul' z w := by ext <;> simp [QuadraticAlgebra.re_mul, QuadraticAlgebra.im_mul]\n\n/-- The inclusion of the integral order into the local algebra. -/\nnoncomputable def Calderon64Target.intoLocalAlgebra (p : ℕ) [Fact p.Prime] (T N : ℤ) :\n    Calderon64Target.order p T N →+* Calderon64Target.localAlgebra p T N :=\n  (Calderon64Target.coeCoordinates p T N).comp\n    (Calderon64Target.rootToCoordinates (T : ℤ_[p]) (N : ℤ_[p])).toRingHom\n\n/-- The positive-grid denominator and zero-based numerator of (6.2).\nThe inverse in the local field is the conjugate scaled by the inverse norm. -/\nnoncomputable def Calderon64Target.rectangularRatio (p : ℕ) [Fact p.Prime] (T N : ℤ)\n    (A B C D : ℕ) : Calderon64Target.localAlgebra p T N :=\n  let K := Calderon64Target.localAlgebra p T N\n  let numerator := ∏ z : Fin C × Fin D,\n    ((A : K) + (B : K) * QuadraticAlgebra.omega -\n      ((z.1.val : K) + (z.2.val : K) * QuadraticAlgebra.omega))\n  let denominator := ∏ z : Fin C × Fin D,\n    (((z.1.val + 1 : ℕ) : K) + ((z.2.val + 1 : ℕ) : K) * QuadraticAlgebra.omega)\n  numerator * ((QuadraticAlgebra.norm denominator)⁻¹ • star denominator)\n\n/-- The topology induced by the p-adic topologies of the two integral coordinates. -/\nnoncomputable def Calderon64Target.orderTopology (p : ℕ) [Fact p.Prime] (T N : ℤ) :\n    TopologicalSpace (Calderon64Target.order p T N) :=\n  TopologicalSpace.induced (fun x =>\n    let z := Calderon64Target.rootToCoordinates (T : ℤ_[p]) (N : ℤ_[p]) x\n    (z.re, z.im)) inferInstance\n\n/-- Kevin Calderon, arXiv:2608.00347v1, Conjecture 6.4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) [Fact p.Prime] (T N : ℤ), Calderon64Target.admissible p T N →\n    ∀ A B C D : ℕ, 1 ≤ C → 1 ≤ D → C ≤ A → D ≤ B →\n      let ratio := fun k : ℕ =>\n        Calderon64Target.rectangularRatio p T N (p ^ k * A) (p ^ k * B) (p ^ k * C) (p ^ k * D)\n      (∀ k : ℕ, 1 ≤ k → ∃ w : Calderon64Target.order p T N,\n        ratio k - ratio (k - 1) =\n          Calderon64Target.intoLocalAlgebra p T N ((p : Calderon64Target.order p T N) ^ (3 * k) * w)) ∧\n      (∃ (f : ℕ → Calderon64Target.order p T N) (l : Calderon64Target.order p T N),\n        (∀ k, ratio k = Calderon64Target.intoLocalAlgebra p T N (f k)) ∧\n          @Tendsto _ _ f atTop (@nhds _ (Calderon64Target.orderTopology p T N) l))\n",
+    "state": "preparing",
+    "target_digest": "63c0234fb9b02ac1db4b190b3490b52b7bd75a1d959aff41db32e602a1a0135f"
+  },
+  "target_id": "proposition"
+}
