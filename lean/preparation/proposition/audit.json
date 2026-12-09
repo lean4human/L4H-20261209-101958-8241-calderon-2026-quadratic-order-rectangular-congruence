@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes the Gaussian and Eisenstein cases, as well as generated suborders. The paper imposes no maximality requirement on ℤ[ω].",
+      "clause": "order-and-basis",
+      "conclusion": "The local integral object is ℤₚ[ω]. Inertness identifies the local quadratic algebra with ℚₚ(ω), and the coordinate map gives the inclusion of the order.",
+      "definitions": "The quotient by the monic quadratic has basis 1 and its residue root. The map sending that root to QuadraticAlgebra.omega preserves the prescribed ordered coordinates.",
+      "dependencies": "AdjoinRoot supplies the marked root of the monic polynomial, and the explicit coordinate homomorphism uses its relation ω² = Tω − N.",
+      "hypotheses": "Negative discriminant gives an irreducible monic quadratic over ℚ and an imaginary quadratic algebraic integer. Each pair comes from a generator of the stated kind.",
+      "nonvacuity": "Choosing T = 0, N = 1 and p = 7 gives discriminant −4 and the Gaussian order with inert p, so the structural assumptions are realizable.",
+      "quantifiers": "The outer binders range over all integral trace and norm parameters T and N. The marked root realizes the chosen generator for each such pair.",
+      "scope_and_credit": "Calderon introduces the generated order, the chosen generator and the quadratic relation in §6.1, equation (6.1), on printed page 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound excludes 2, 3 and 5. The nondivisibility and Legendre conditions exclude ramified and split primes from the abstract ordered-domain statement.",
+      "clause": "inert-prime",
+      "conclusion": "With odd p, the nonsquare discriminant gives an irreducible quadratic modulo p. This identifies the local setting as the unramified inert quadratic extension.",
+      "definitions": "The discriminant is the integer T² − 4N. The integer divisibility predicate and legendreSym evaluate precisely the two number-theoretic conditions on that discriminant.",
+      "dependencies": "The Legendre condition supplies nonsquareness modulo p. A hypothetical p-adic square root of the discriminant would be integral and reduce to a square root modulo p.",
+      "hypotheses": "The explicit hypotheses are primality, p greater than 5, negative discriminant, p failing to divide the discriminant and Legendre value −1.",
+      "nonvacuity": "For p = 7 and discriminant −4, the residue is 3, which is outside the square set {0,1,2,4} modulo 7.",
+      "quantifiers": "The target quantifies over every natural p equipped with Fact p.Prime, which represents each rational prime in the paper.",
+      "scope_and_credit": "The prime conditions come from Calderon's equation (6.3), as inherited through the hypotheses named in Conjectures 6.3 and 6.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "C and D may each be one, and the boundary equalities A = C or B = D may hold separately or together.",
+      "clause": "coordinate-domain",
+      "conclusion": "The entire scale sequence is formed for each such quadruple with one choice of the two rectangle sides and the two initial coordinates.",
+      "definitions": "Natural literals represent the positive integer coordinates without loss, and the embeddings into the local algebra send each to the same integer scalar.",
+      "dependencies": "Multiplication by p to a natural power preserves the inequalities. Each finite product therefore has the admissible dimensions and ranges at every scale.",
+      "hypotheses": "The four separate inequalities are exactly the two nonstrict chains A ≥ C ≥ 1 and B ≥ D ≥ 1 appearing in the paper.",
+      "nonvacuity": "A = B = C = D = 1 satisfies all four inequalities. A = 2 and B = C = D = 1 also provides an admissible translated rectangle.",
+      "quantifiers": "All four coordinates are universally quantified for every admissible order and prime. The inequalities force every admissible integer coordinate to be positive.",
+      "scope_and_credit": "The coordinate domain appears in Calderon's equation (6.2) and is repeated explicitly in his Conjecture 6.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For C = D = 1 the products each contain exactly one factor. For A = C and B = D the numerator is a reversal of both denominator indices.",
+      "clause": "rectangular-quotient",
+      "conclusion": "The expression equals the quotient in (6.2) by the identity d times its conjugate equals its norm and by nonvanishing of that norm.",
+      "definitions": "The numerator subtracts n + mω from A + Bω. The quadratic norm and conjugate supply the inverse of the denominator in the inert local field.",
+      "dependencies": "Finite products, natural scalar casts, quadratic conjugation and the norm implement the literal source formula. The marked root determines the same ordered basis in every factor.",
+      "hypotheses": "The prime and quadratic conditions place this expression in a field. The positive denominator coordinates and linear independence of 1 and ω make each denominator factor nonzero.",
+      "nonvacuity": "At A = B = C = D = 1 both products give 1 + ω, a nonzero element by linear independence, and the coefficient is 1.",
+      "quantifiers": "Each product ranges over all ordered pairs in Fin C × Fin D. Adding one to each index enumerates the positive denominator grid exactly once.",
+      "scope_and_credit": "Calderon's §6.1 equation (6.2) defines this ordered-basis rectangular coefficient, and the frozen README reproduces its two product ranges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the comparison is with the unscaled ratio and the modulus is p³. The congruence conjunct starts at that index.",
+      "clause": "adjacent-scale",
+      "conclusion": "The difference at k and its immediate predecessor lies in exactly the principal ideal generated by p^(3k), in the positive direction of the conjecture.",
+      "definitions": "Membership in p^(3k)ℤₚ[ω] is expressed in the local field as the image of p^(3k) times an element w of the integral order.",
+      "dependencies": "The integral-order inclusion is injective by the free basis and scalar injection. A witness for the equality in the local algebra therefore expresses precisely ideal membership.",
+      "hypotheses": "The same p, T, N and base rectangle determine both adjacent ratios. The lower bound on k makes k − 1 an ordinary predecessor.",
+      "nonvacuity": "The Gaussian admissible tuple p = 7, A = C and B = D gives each ratio equal to 1 and a concrete zero witness for the difference.",
+      "quantifiers": "All four inputs scale together by p^k, and the first conjunct quantifies over every natural k with 1 ≤ k. Each scale has its own witness.",
+      "scope_and_credit": "This is the displayed congruence in Calderon's Conjecture 6.4. The moment estimates in Conjecture 6.3 are used in the paper's proposed proof route.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0, p^0 equals 1, so the required integral lift includes Rω(A,B;C,D) with the original unscaled parameters.",
+      "clause": "integral-sequence",
+      "conclusion": "The equality exhibits the integral representative of every term in the sequence, and injectivity ensures those representatives have the source's coefficients.",
+      "definitions": "The map intoLocalAlgebra uses the integral root coordinates followed by the two scalar inclusions from ℤₚ into ℚₚ.",
+      "dependencies": "The root-coordinate equivalence and the scalar inclusion identify the image of the stated order inside the local field, as required for the membership claim.",
+      "hypotheses": "The same inert prime and original rectangle conditions govern the entire sequence. The equality is required at each index without an extra lower bound.",
+      "nonvacuity": "The equal-side example has every ratio equal to 1. The constant function with integral value 1 displays how the integral lift can be witnessed.",
+      "quantifiers": "One order-valued function f lifts the scaled ratio for every natural index, including the unscaled value at k = 0.",
+      "scope_and_credit": "Calderon states convergence of the sequence indexed by k ≥ 0 in the local integral order. The README makes the membership implicit in that sequence explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sequence starts at k = 0 and all its terms have lifts. The topology admits a limit anywhere in the local order, including a zero limit if warranted.",
+      "clause": "convergence",
+      "conclusion": "The second conjunct asserts convergence of the full sequence in ℤₚ[ω] with its p-adic topology, as required after the congruence in Conjecture 6.4.",
+      "definitions": "The target uses the topology induced by the two integral coordinates. Powers of p in the order correspond exactly to divisibility in both coordinates.",
+      "dependencies": "The free ordered basis gives product coordinate neighborhoods. The p-adic topology and completeness in both ℤₚ coordinates account for the convergence formulation.",
+      "hypotheses": "Tendsto is applied to the same f that realizes every scaled ratio in the order. The limit l also belongs to that integral order.",
+      "nonvacuity": "For equal sides the coefficient sequence is constant 1 and converges to the integral element 1 in the coordinate topology.",
+      "quantifiers": "The existential limit l is chosen for each admissible order, prime and initial rectangle, and convergence is along all natural indices tending to infinity.",
+      "scope_and_credit": "The final sentence of Calderon's Conjecture 6.4 gives this convergence. Corollary 6.2 supplies the published Gaussian specialization.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6b3ee44eac622894a0bfa61c8f1a893f0842adf59f92aaa40312ddb5ee503454",
+  "repository": "lean4human/L4H-20261209-101958-8241-calderon-2026-quadratic-order-rectangular-congruence",
+  "reviewer_operation": "site-review-DFK08gfQ2ESKXDWpYjFkHkYmlNQ8Vb8jcYQxcY3hpTc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equations (6.1)–(6.3) fix the marked quadratic generator, its order, the two product grids and the inert prime conditions. Conjecture 6.4 quantifies over all rectangles in the specified domain and every adjacent scale k ≥ 1, and explicitly gives convergence in the order for the sequence starting at k = 0. The frozen target preserves all inputs, uses the field interpretation of the quotient, expresses ideal membership via the integral inclusion and lifts every coefficient before asserting convergence to an element of the order. The reference to the hypotheses of Conjecture 6.3 carries its order and prime assumptions. The paragraph on page 19 describes the reciprocal moment bounds as the proof route. Calderon’s original general conjecture and his proven Gaussian case receive distinct credit.",
+  "source_digest": "85254c9a749c6b2239e4ea6249ba6791ec9773c89a1cbc744b87dd51c53dd947",
+  "target_id": "proposition"
+}
