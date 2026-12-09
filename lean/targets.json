@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-101958-8241-calderon-2026-quadratic-order-rectangular-congruence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the ordered basis $(1,\\omega)$ of $\\mathcal O_\\omega=\\mathbb Z[\\omega]$, define the rectangular coefficient by the following quotient in $\\mathbb Q_p(\\omega)$.\n\n$$\nR_\\omega(A,B;C,D)=\n\\frac{\\displaystyle\\prod_{n=0}^{C-1}\\prod_{m=0}^{D-1}\n\\bigl(A+B\\omega-(n+m\\omega)\\bigr)}\n{\\displaystyle\\prod_{n=1}^{C}\\prod_{m=1}^{D}(n+m\\omega)}.\n$$\n\nFor each admissible choice of parameters, put $R_k=R_\\omega(p^kA,p^kB;p^kC,p^kD)$ for $k\\ge 0$, and write $\\mathcal O_{\\omega,p}=\\mathbb Z_p[\\omega]$. Does $R_k$ belong to $\\mathcal O_{\\omega,p}$ for every $k\\ge 0$, with\n\n$$R_k-R_{k-1}\\in p^{3k}\\mathcal O_{\\omega,p}\\qquad(k\\ge 1)$$\n\nand does the sequence $(R_k)_{k\\ge 0}$ converge in the $p$-adic topology of $\\mathcal O_{\\omega,p}$?",
+          "title": "Calderon’s Conjecture 6.4 on rectangular congruences in inert imaginary quadratic orders",
+          "value": "The exponent 3k gives a uniform bound on changes under repeated p-power dilation for every imaginary quadratic order and prime in the stated inert setting. It also gives a limit in the local integral order."
+        },
+        "zh": {
+          "statement": "在 $\\mathcal O_\\omega=\\mathbb Z[\\omega]$ 的有序基 $(1,\\omega)$ 下，在 $\\mathbb Q_p(\\omega)$ 中定义矩形系数如下。\n\n$$\nR_\\omega(A,B;C,D)=\n\\frac{\\displaystyle\\prod_{n=0}^{C-1}\\prod_{m=0}^{D-1}\n\\bigl(A+B\\omega-(n+m\\omega)\\bigr)}\n{\\displaystyle\\prod_{n=1}^{C}\\prod_{m=1}^{D}(n+m\\omega)}.\n$$\n\n对每组满足假设的参数，令 $R_k=R_\\omega(p^kA,p^kB;p^kC,p^kD)$（$k\\ge 0$），并记 $\\mathcal O_{\\omega,p}=\\mathbb Z_p[\\omega]$。是否对每个 $k\\ge 0$ 都有 $R_k\\in\\mathcal O_{\\omega,p}$，并且\n\n$$R_k-R_{k-1}\\in p^{3k}\\mathcal O_{\\omega,p}\\qquad(k\\ge 1)$$\n\n成立，同时序列 $(R_k)_{k\\ge 0}$ 在 $\\mathcal O_{\\omega,p}$ 的 $p$ 进拓扑中收敛？",
+          "title": "Calderon 猜想 6.4 关于惰性素数下虚二次整环的矩形同余",
+          "value": "指数 $3k$ 给出统一的误差界，适用于所述惰性条件下任意虚二次整环中的逐级 $p$ 幂伸缩，并保证系数序列在局部整环中有极限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kevin Calderon"
+        ],
+        "locator": "arXiv:2608.00347v1, §6.1, Conjecture 6.4, printed p. 20. See equations (6.1)–(6.3) on printed p. 18.",
+        "path": "README.md",
+        "prior_credit": "Calderon proves the Gaussian specialization in Theorem 1.2 and Corollary 6.2, extending Kalinin’s Gaussian conjecture at inert primes. The paragraph after Conjecture 6.3 sketches the general reduction by Newton’s identities and translated blocks. TrureTuring’s CalderonRectangles.conjecture64 gives the full adjacent-scale congruence and convergence using both formalized reciprocal moment estimates.",
+        "revision": "f699965a6dfc368e1ec81e27e4fb3e09a0e8ce41",
+        "sha256": "85254c9a749c6b2239e4ea6249ba6791ec9773c89a1cbc744b87dd51c53dd947"
+      },
+      "state": "preparing",
+      "target_digest": "63c0234fb9b02ac1db4b190b3490b52b7bd75a1d959aff41db32e602a1a0135f"
+    }
+  }
 }
